@@ -18,9 +18,17 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
 		httpSecurity
-			.authorizeHttpRequests(authz -> authz.anyRequest().permitAll() )
+			.authorizeHttpRequests(authz -> authz
+				// h2 usa esta ruta para su consola, por eso se deja libre
+				.requestMatchers(new AntPathRequestMatcher("/h2-console/**")).permitAll()
+				.anyRequest().permitAll()
+			)
 			.formLogin(form -> form.loginPage("/ingresar").loginProcessingUrl("/ingresar").permitAll())
 			.logout(logout -> logout.logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET")).permitAll())
+			// h2 envia formularios propios, por eso aqui se ignora csrf
+			.csrf(csrf -> csrf.ignoringRequestMatchers(new AntPathRequestMatcher("/h2-console/**")))
+			// h2 se abre dentro de frames, por eso se permite same origin
+			.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
 			//.anonymous(anonymous -> anonymous.principal( new UsuarioAnonimo() ))			
 		;
 		return httpSecurity.build();
