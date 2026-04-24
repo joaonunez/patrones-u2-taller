@@ -82,9 +82,10 @@
 				<!-- USUARIO Y CARRO -->
 				<form class="d-flex" >
 					<span class="d-flex align-items-center pe-3">
-						Bienvenido XXXXX						
-						<a class="ms-2" data-th-href="@{/logout}" data-sec-authorize="isAuthenticated()">(Salir)</a>						
-						<a class="ms-2" data-th-href="@{/ingresar}" data-sec-authorize="!isAuthenticated()">(Ingresar)</a>
+						Bienvenido
+						<span class="ms-1" data-sec-authentication="principal.cliente.nombre">Anonimo</span>
+						<a class="ms-2" data-th-href="@{/logout}" data-sec-authorize="!isAnonymous()">(Salir)</a>
+						<a class="ms-2" data-th-href="@{/ingresar}" data-sec-authorize="isAnonymous()">(Ingresar)</a>
 					</span>
 					<a data-th-href="@{/carrito}" class="btn btn-outline-dark" type="submit">
 						<i class="bi-cart-fill me-1"></i>

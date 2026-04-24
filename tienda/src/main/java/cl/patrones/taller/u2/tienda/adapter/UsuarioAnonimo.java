@@ -6,7 +6,7 @@ public class UsuarioAnonimo extends Usuario {
 
 	public UsuarioAnonimo() {
 		super(
-			new Cliente("", "Anónimo", "", "")
+			new Cliente("", "Anonimo", "", "")
 		);
 	}
 	

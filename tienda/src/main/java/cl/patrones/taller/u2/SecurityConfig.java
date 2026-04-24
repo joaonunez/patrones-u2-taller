@@ -29,7 +29,8 @@ public class SecurityConfig {
 			.csrf(csrf -> csrf.ignoringRequestMatchers(new AntPathRequestMatcher("/h2-console/**")))
 			// h2 se abre dentro de frames, por eso se permite same origin
 			.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
-			//.anonymous(anonymous -> anonymous.principal( new UsuarioAnonimo() ))			
+			// deja un principal compatible con la vista cuando nadie ha iniciado sesion
+			.anonymous(anonymous -> anonymous.principal(new UsuarioAnonimo()))
 		;
 		return httpSecurity.build();
 	}
